@@ -1,0 +1,73 @@
+/* Üzerine gelince açık renk soldan dolar */
+.dugme {
+  --zemin: var(--yaprak);
+  --yazi: var(--fildisi);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  background: linear-gradient(var(--yazi), var(--yazi)) no-repeat left / 0% 100% var(--zemin);
+  box-shadow: inset 0 0 0 2px var(--zemin);
+  color: var(--yazi);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-size 0.45s var(--yumusak),
+    color 0.25s;
+}
+
+.acik {
+  --zemin: var(--gul-kurusu);
+  --yazi: var(--murdum);
+}
+
+.dugme svg {
+  flex: none;
+}
+
+/* Dar ve yan çevrilmiş telefonda yazı tek satırda kalsın */
+@media (max-width: 359px), (max-width: 960px) and (max-height: 480px) {
+  .dugme {
+    gap: 8px;
+    padding: 13px 16px;
+    font-size: 1.125rem;
+  }
+}
+
+@media (hover: hover) {
+  .dugme:hover {
+    background-size: 100% 100%;
+    color: var(--zemin);
+  }
+}
+
+.dugme:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dugme:hover svg {
+    animation: salla 0.6s;
+  }
+}
+
+@keyframes salla {
+  25% {
+    rotate: -14deg;
+  }
+  55% {
+    rotate: 11deg;
+  }
+  80% {
+    rotate: -5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dugme {
+    transition: none;
+  }
+}

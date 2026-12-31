@@ -1,0 +1,33 @@
+.bolumler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px clamp(40px, 6vw, 96px);
+  margin-block: 56px 40px;
+}
+
+.bolumler section {
+  scroll-margin-top: 32px;
+}
+
+.bolumler h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.bolumler dl {
+  margin-top: 12px;
+}
+
+.bolumler dl > div {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--gul-kurusu);
+}
+
+.bolumler dt {
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .bolumler {
+    grid-template-columns: 1fr;
+  }
+}

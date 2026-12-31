@@ -1,0 +1,76 @@
+.serit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--serit);
+  padding-inline: 12px;
+  background: var(--yaprak);
+  color: var(--fildisi);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.serit strong {
+  font-family: var(--font-baslik), serif;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  transition: background-size 0.4s var(--yumusak);
+}
+
+.serit:hover strong {
+  background-size: 100% 2px;
+}
+
+.serit:focus-visible {
+  outline-color: var(--fildisi);
+  outline-offset: -4px;
+}
+
+.ikon {
+  flex: none;
+}
+
+@media (max-width: 389px) {
+  .uzun {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) and (max-height: 480px) {
+  .serit {
+    display: none;
+  }
+}
+
+/* Sayfa açılınca telefon simgesi iki kez çalar */
+@media (prefers-reduced-motion: no-preference) {
+  .ikon {
+    animation: cal 0.9s ease-in-out 1.6s 2;
+  }
+}
+
+@keyframes cal {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  10%,
+  30%,
+  50% {
+    rotate: -16deg;
+  }
+  20%,
+  40% {
+    rotate: 16deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serit strong {
+    transition: none;
+  }
+}

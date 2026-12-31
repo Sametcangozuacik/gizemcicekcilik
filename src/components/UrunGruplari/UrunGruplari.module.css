@@ -1,0 +1,136 @@
+.gecis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.gecis a {
+  padding: 9px 18px;
+  border: 1px solid var(--murdum-acik);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+
+.gecis a:hover {
+  background: var(--gul-kurusu);
+}
+
+.gecis span {
+  margin-left: 4px;
+  color: var(--murdum-acik);
+}
+
+/* Üç sütun: tek ve iki ürünlü türler yan yana aynı satırı paylaşır */
+.gruplar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 72px clamp(14px, 2.2vw, 32px);
+}
+
+.grup {
+  grid-column: span 3;
+  scroll-margin-top: 24px;
+}
+
+.grup[data-adet="1"] {
+  grid-column: span 1;
+}
+
+.grup[data-adet="2"] {
+  grid-column: span 2;
+}
+
+.grup header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gul-kurusu);
+}
+
+.grup header h2 {
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  line-height: 1.2;
+}
+
+.grup header a {
+  flex: none;
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+
+.grup ul,
+.tekGrup ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grup[data-adet="1"] ul {
+  grid-template-columns: 1fr;
+}
+
+.grup[data-adet="2"] ul {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grup[data-adet="4"] ul,
+.tekGrup[data-adet="4"] ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tekGrup[data-adet="2"] ul {
+  max-width: 980px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tekGrup[data-adet="1"] ul {
+  max-width: 560px;
+  grid-template-columns: 1fr;
+}
+
+/* Tablette dört ürün ikişerli durur, fotoğraflar küçülmez */
+@media (max-width: 860px) {
+  .grup[data-adet="4"] ul,
+  .tekGrup[data-adet="4"] ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .gruplar {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .gruplar .grup {
+    grid-column: auto;
+  }
+
+  .gruplar .grup ul,
+  .tekGrup[data-adet] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Sayı tekse ilk çiçek boydan boya durur, altta yarım satır kalmaz */
+  .grup li:first-child:nth-last-child(odd),
+  .tekGrup li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Türler telefonda yana kayan tek satır */
+  .gecis {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--kenar) * -1);
+    margin-bottom: 36px;
+    padding-inline: var(--kenar);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gecis a {
+    flex: none;
+  }
+}

@@ -1,0 +1,213 @@
+.bolum {
+  margin-top: clamp(64px, 9vw, 120px);
+  padding: clamp(56px, 7vw, 104px) var(--kenar);
+  background: var(--yaprak);
+  color: var(--fildisi);
+}
+
+.bolum :focus-visible {
+  outline-color: var(--fildisi);
+}
+
+.ust {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 48px clamp(32px, 6vw, 104px);
+}
+
+/* Numara ve düğme, ekrana değil bu alanın genişliğine göre ölçeklenir */
+.hat {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.bolum h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  line-height: 1.2;
+}
+
+/* Bölümün en büyük öğesi: numara alanı boydan boya doldurur (genişliği yaklaşık 7,45em) */
+.numara {
+  display: block;
+  width: fit-content;
+  margin-block: 6px 28px;
+  font-family: var(--font-baslik), serif;
+  font-size: min(100cqw / 7.6, 8.75rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 4px;
+  transition: background-size 0.6s var(--yumusak);
+}
+
+.numara:hover {
+  background-size: 100% 4px;
+}
+
+@container (max-width: 440px) {
+  .hat h2 {
+    font-size: min(100cqw / 11.9, 2rem);
+  }
+
+  .hat .numara {
+    margin-bottom: 20px;
+  }
+
+  .hat .numara + a {
+    display: flex;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+}
+
+.ornek blockquote {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.ornek p {
+  max-width: 24em;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--fildisi);
+  color: var(--murdum);
+  line-height: 1.4;
+  transform-origin: 100% 100%;
+}
+
+.ornek figcaption {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 1.0625rem;
+}
+
+.bolum ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(24px, 5vw, 80px);
+  margin-top: clamp(40px, 6vw, 80px);
+  list-style: none;
+  counter-reset: adim;
+}
+
+.bolum li {
+  padding-top: 18px;
+  border-top: 2px solid var(--fildisi);
+  counter-increment: adim;
+}
+
+.bolum h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.3;
+}
+
+.bolum h3::before {
+  content: counter(adim) ". ";
+}
+
+.bolum li p {
+  margin-top: 6px;
+}
+
+/* Tablet ve yan çevrilmiş telefon */
+@media (max-width: 960px) {
+  .ust {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .ornek p {
+    padding: 10px 15px;
+    font-size: 1.0625rem;
+  }
+
+  .bolum li p {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+}
+
+/* Telefon: tek sütun; adımlar solda rakam, sağda yazı olan kısa satırlara döner */
+@media (max-width: 599px) {
+  .bolum {
+    padding-block: 44px;
+  }
+
+  .ust {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ornek p {
+    max-width: 88%;
+  }
+
+  .bolum ol {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 28px;
+  }
+
+  .bolum li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    padding-block: 14px;
+    border-top: 1px solid rgb(from var(--fildisi) r g b / 0.4);
+  }
+
+  .bolum li:last-child {
+    padding-bottom: 0;
+  }
+
+  .bolum li::before {
+    content: counter(adim);
+    grid-row: span 2;
+    font-family: var(--font-baslik), serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .bolum h3::before {
+    content: none;
+  }
+
+  .bolum li p {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 960px) and (max-height: 480px) {
+  .bolum {
+    padding-block: 36px;
+  }
+
+  .bolum ol {
+    margin-top: 28px;
+  }
+}
+
+/* Mesajlar bölüm ekrana girdikçe sırayla belirir */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ornek p {
+      animation: balon linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 28%;
+    }
+  }
+}
+
+@keyframes balon {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .numara {
+    transition: none;
+  }
+}

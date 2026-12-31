@@ -1,0 +1,177 @@
+.footer {
+  position: relative;
+  /* Üst yarısı dışarıda duran logoya yer açar */
+  margin-top: 48px;
+  padding: calc(var(--logo-boyut) / 2 + 36px) var(--kenar) 28px;
+  background: var(--murdum);
+  color: var(--fildisi);
+}
+
+.footer :focus-visible {
+  outline-color: var(--gul-kurusu);
+}
+
+/* Header'daki madalyonun eşi */
+.logo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--logo-boyut);
+  height: var(--logo-boyut);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  transition: rotate 0.6s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    rotate: 7deg;
+  }
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.siparis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.siparis h2 {
+  max-width: 17em;
+  margin-bottom: 28px;
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  line-height: 1.22;
+}
+
+.siparis p {
+  margin-top: 16px;
+}
+
+.telefon {
+  padding-block: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-underline-offset: 5px;
+}
+
+.sutunlar {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 40px 48px;
+  max-width: 1240px;
+  margin: 64px auto 0;
+  padding-top: 44px;
+  border-top: 1px solid var(--murdum-acik);
+}
+
+.sutunlar h3 {
+  margin-bottom: 12px;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--gul-kurusu);
+}
+
+.sutunlar ul {
+  list-style: none;
+}
+
+.sutunlar address {
+  font-style: normal;
+}
+
+.sutunlar address span {
+  display: block;
+}
+
+.sutunlar address a {
+  display: inline-block;
+  padding-block: 8px;
+  text-underline-offset: 5px;
+}
+
+.sutunlar dl > div + div {
+  margin-top: 10px;
+}
+
+.sutunlar dd {
+  font-weight: 700;
+}
+
+.sutunlar nav a {
+  display: inline-block;
+  padding-block: 5px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom 4px / 0% 1px;
+  transition: background-size 0.35s var(--yumusak);
+}
+
+.sutunlar nav a:hover {
+  background-size: 100% 1px;
+}
+
+.ozelGunler ul {
+  columns: 2;
+  column-gap: 32px;
+}
+
+.ozelGunler li {
+  break-inside: avoid;
+}
+
+.alt {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--gul-kurusu);
+}
+
+/* Alttaki sabit çubuk son satırı kapatmasın */
+@media (max-width: 960px) {
+  .footer {
+    padding-bottom: calc(28px + var(--mobil-bar) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 1100px) {
+  .sutunlar {
+    grid-template-columns: auto auto;
+    justify-content: space-evenly;
+  }
+}
+
+@media (max-width: 600px) {
+  .sutunlar {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    margin-top: 48px;
+    gap: 36px;
+  }
+
+  .sutunlar dl > div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .sutunlar nav a {
+    padding-block: 9px;
+  }
+
+  .sutunlar nav ul {
+    columns: 2;
+    column-gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .sutunlar nav a {
+    transition: none;
+  }
+}

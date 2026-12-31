@@ -1,0 +1,63 @@
+.bilgiler {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 28px clamp(32px, 5vw, 72px);
+}
+
+.telefon {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-family: var(--font-baslik), serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  transition: background-size 0.45s var(--yumusak);
+}
+
+.telefon:hover {
+  background-size: 100% 2px;
+}
+
+.whatsapp {
+  grid-column: 1 / -1;
+}
+
+.adres {
+  font-style: normal;
+}
+
+.adres span {
+  display: block;
+}
+
+.adres a {
+  display: inline-block;
+  padding-block: 8px;
+  text-underline-offset: 5px;
+}
+
+.saatler div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.saatler dd {
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .bilgiler {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telefon {
+    transition: none;
+  }
+}

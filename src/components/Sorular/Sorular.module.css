@@ -1,0 +1,25 @@
+.sorular {
+  max-width: 720px;
+  margin-top: 72px;
+}
+
+.sorular h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.625rem, 2.4vw, 2rem);
+  line-height: 1.2;
+}
+
+.sorular details {
+  border-bottom: 1px solid var(--gul-kurusu);
+}
+
+.sorular summary {
+  padding-block: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sorular p {
+  max-width: 36em;
+  padding-bottom: 20px;
+}

@@ -1,0 +1,100 @@
+.urunler {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 44%), 1fr));
+  gap: 48px clamp(14px, 2.4vw, 32px);
+  list-style: none;
+}
+
+.urunler a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: var(--gul-acik);
+}
+
+.foto img {
+  object-fit: cover;
+  transition: scale 0.7s var(--yumusak);
+}
+
+.urunler strong {
+  font-family: var(--font-baslik), serif;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.aciklama {
+  margin-block: 6px 14px;
+  line-height: 1.35;
+  color: var(--murdum-acik);
+}
+
+/* Kartlar farklı uzunlukta olsa da düğmeler aynı hizada durur */
+.siparis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 11px 12px;
+  font-weight: 700;
+  color: var(--fildisi);
+  background: linear-gradient(var(--murdum), var(--murdum)) no-repeat left / 0% 100% var(--yaprak);
+  transition: background-size 0.4s var(--yumusak);
+}
+
+@media (hover: hover) {
+  .urunler a:hover .siparis {
+    background-size: 100% 100%;
+  }
+
+  .urunler a:hover img {
+    scale: 1.04;
+  }
+}
+
+/* Kart ekrana girerken yükselir, fotoğraf yakından uzaklaşarak yerine oturur */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .urunler li {
+      animation: yuksel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .foto img {
+      animation: otur linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes yuksel {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+}
+
+@keyframes otur {
+  from {
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img,
+  .siparis {
+    transition: none;
+  }
+}

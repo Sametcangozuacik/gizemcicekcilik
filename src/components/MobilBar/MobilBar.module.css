@@ -1,0 +1,38 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /* Header'ın (z-index: 20) altında kalır, açık mobil menü üstünü örter */
+  .bar {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--murdum);
+    border-top: 1px solid var(--murdum-acik);
+  }
+
+  .bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: var(--mobil-bar);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--fildisi);
+  }
+
+  .bar .whatsapp {
+    background: var(--yaprak);
+  }
+
+  .bar a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -6px;
+  }
+}

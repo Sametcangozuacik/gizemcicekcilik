@@ -1,0 +1,122 @@
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.4vw, 48px) clamp(12px, 2.2vw, 32px);
+  list-style: none;
+}
+
+.kartlar a {
+  display: block;
+  text-decoration: none;
+}
+
+.foto {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--gul-kurusu);
+}
+
+.foto img {
+  object-fit: cover;
+  transition: scale 0.8s var(--yumusak);
+}
+
+.foto .cizim {
+  padding: 12% 12% 0;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.ad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: 12px;
+  color: var(--murdum-acik);
+}
+
+.ad strong {
+  font-family: var(--font-baslik), serif;
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--murdum);
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  transition: background-size 0.4s var(--yumusak);
+}
+
+@media (hover: hover) {
+  .kartlar a:hover img {
+    scale: 1.05;
+  }
+
+  .kartlar a:hover strong {
+    background-size: 100% 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kartlar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Üç kartta ilki geniş durur, tek kalan olmaz */
+  .kartlar li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .kartlar li:first-child:nth-last-child(odd) .foto {
+    aspect-ratio: 1;
+  }
+}
+
+.bolum {
+  padding: clamp(56px, 8vw, 112px) var(--kenar) 0;
+}
+
+.bolum h2 {
+  margin-bottom: 28px;
+  font-size: clamp(2rem, 3.8vw, 3.375rem);
+  line-height: 1.12;
+}
+
+/* Kart ekrana girerken yükselir, fotoğraf yakından uzaklaşarak yerine oturur */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kartlar li {
+      animation: yuksel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .foto img {
+      animation: otur linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes yuksel {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+}
+
+@keyframes otur {
+  from {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img,
+  .ad strong {
+    transition: none;
+  }
+}
