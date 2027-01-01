@@ -14,7 +14,15 @@ export const solMenu = [
     ],
   },
   { slug: "kutulu-cicekler", ad: "Kutulu çiçekler", aciklama: "Kutuda güller ve kutuda çiçek aranjmanları." },
-  { slug: "orkideler", ad: "Orkideler", aciklama: "Saksıda tek ve çift dallı orkideler." },
+  {
+    id: "saksi",
+    ad: "Saksı çiçekleri",
+    altMenu: [
+      { slug: "saksi-cicekleri", ad: "Tüm saksı çiçekleri", aciklama: "Orkideler ve salon bitkileri." },
+      { slug: "orkideler", ad: "Orkideler", aciklama: "Saksıda tek ve çift dallı orkideler." },
+      { slug: "salon-bitkileri", ad: "Salon bitkileri", aciklama: "Yuka, benjamin ve şeflera." },
+    ],
+  },
 ];
 
 export const sagMenu = [
@@ -56,6 +64,7 @@ export const sayfaBul = (slug) => sayfalar.find((sayfa) => sayfa.slug === slug);
 
 // Menüdeki kısa ad ("Açılış") sayfa başlığında tek başına anlaşılmıyorsa uzun hali
 const uzunBasliklar = {
+  "saksi-cicekleri": "Saksı çiçekleri",
   "acilis-celenkleri": "Açılış çelenkleri",
   "dugun-celenkleri": "Düğün ve nikâh çelenkleri",
   "cenaze-celenkleri": "Cenaze çelenkleri",

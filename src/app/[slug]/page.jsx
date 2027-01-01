@@ -15,6 +15,12 @@ import { kategoriMetasi, yolVerisi } from "@/data/seo";
 import { sayfaGruplari } from "@/data/urunler";
 import styles from "./page.module.css";
 
+const bakimBasliklari = {
+  kesme: "Çiçekler vazoda nasıl daha uzun yaşar?",
+  orkide: "Orkide nasıl bakılır?",
+  salon: "Salon bitkileri nasıl bakılır?",
+};
+
 export function generateStaticParams() {
   // İletişim'in kendi sayfası var: src/app/iletisim/page.jsx
   return sayfalar.filter(({ slug }) => slug !== "iletisim").map(({ slug }) => ({ slug }));
@@ -77,7 +83,7 @@ async function SayfaIcerigi({ params }) {
           {bakim && (
             <p>
               <Link href={`/cicek-bakimi#${bakim}`}>
-                {bakim === "orkide" ? "Orkide nasıl bakılır?" : "Çiçekler vazoda nasıl daha uzun yaşar?"}
+                {bakimBasliklari[bakim]}
               </Link>
             </p>
           )}

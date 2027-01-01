@@ -1,9 +1,24 @@
 .dukkan {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
   gap: 40px clamp(40px, 7vw, 120px);
   padding: 0 var(--kenar) clamp(64px, 9vw, 120px);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.metin {
+  display: grid;
+  justify-items: start;
+}
+
+.metin > :last-child {
+  margin-top: 36px;
 }
 
 .dukkan h2 {

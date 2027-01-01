@@ -35,7 +35,7 @@ const isletmeVerisi = {
     "@id": `${siteAdresi}/#isletme`,
     url: siteAdresi,
     logo: `${siteAdresi}/icon.png`,
-    image: ["kirmizi-gul-buketi", "papatya-turuncu-gul-buketi", "beyaz-cicekli-kaput"].map(
+    image: ["dukkan", "kirmizi-gul-buketi", "papatya-turuncu-gul-buketi", "beyaz-cicekli-kaput"].map(
       (foto) => `${siteAdresi}/fotograflar/${foto}.jpg`,
     ),
   }),

@@ -15,8 +15,11 @@ const turler = [
   { id: "lilyum", ad: "Lilyumlu buketler" },
   { id: "karisik", ad: "Karışık buketler", slug: "karisik-buketler" },
   { id: "isteme", ad: "İsteme buketleri", slug: "soz-ve-kiz-isteme" },
+  { id: "orkide", ad: "Orkideler", slug: "orkideler" },
+  { id: "salon", ad: "Salon bitkileri", slug: "salon-bitkileri" },
+  { id: "celenk", ad: "Çelenkler", slug: "celenkler" },
   { id: "kaput", ad: "Kaput süslemeleri" },
-  { id: "yan", ad: "Ayna ve kapı süslemeleri" },
+  { id: "yan", ad: "Ayna, kapı ve arka süslemeler" },
   { id: "kokina", ad: "Kokinalar", slug: "yilbasi" },
 ];
 
@@ -92,6 +95,13 @@ export const urunler = [
     sayfalar: ["buketler", "karisik-buketler", "anneler-gunu", "ogretmenler-gunu"],
   },
   {
+    foto: "mavi-ambalajli-lilyum-buketi",
+    tur: "lilyum",
+    ad: "Mavi ambalajlı lilyum buketi",
+    aciklama: "Beyaz lilyum, kırmızı gül, mavi ve pembe kasımpatı",
+    sayfalar: ["buketler", "karisik-buketler", "dogum-gunu", "yil-donumu", "anneler-gunu"],
+  },
+  {
     foto: "karanfilli-karisik-buket",
     tur: "karisik",
     ad: "Karanfilli karışık buket",
@@ -134,6 +144,41 @@ export const urunler = [
     sayfalar: ["soz-ve-kiz-isteme"],
   },
   {
+    foto: "sari-orkide",
+    tur: "orkide",
+    ad: "Sarı orkide",
+    aciklama: "Çift dallı, dibinde sarı ve beyaz çiçeklerle",
+    sayfalar: ["saksi-cicekleri", "orkideler", "anneler-gunu"],
+  },
+  {
+    foto: "yuka",
+    tur: "salon",
+    ad: "Yuka",
+    aciklama: "Uzun yapraklı, kolay bakılan salon bitkisi",
+    sayfalar: ["saksi-cicekleri", "salon-bitkileri"],
+  },
+  {
+    foto: "benjamin",
+    tur: "salon",
+    ad: "Benjamin",
+    aciklama: "Küçük parlak yapraklı, boylu salon bitkisi",
+    sayfalar: ["saksi-cicekleri", "salon-bitkileri"],
+  },
+  {
+    foto: "seflera",
+    tur: "salon",
+    ad: "Şeflera",
+    aciklama: "Şemsiye yapraklı, destek çubuklu ve boylu",
+    sayfalar: ["saksi-cicekleri", "salon-bitkileri"],
+  },
+  {
+    foto: "kirmizi-beyaz-celenk",
+    tur: "celenk",
+    ad: "Kırmızı beyaz çelenk",
+    aciklama: "Yazılı şerit ve kırmızı kurdeleyle",
+    sayfalar: ["celenkler", "acilis-celenkleri", "dugun-celenkleri"],
+  },
+  {
     foto: "beyaz-cicekli-kaput",
     tur: "kaput",
     ad: "Beyaz çiçekli kaput süslemesi",
@@ -159,6 +204,13 @@ export const urunler = [
     tur: "yan",
     ad: "Kırmızı güllü yan süsleme",
     aciklama: "Aynada ve kapı kollarında gül, boncuk ve rafya",
+    sayfalar: ["gelin-arabasi"],
+  },
+  {
+    foto: "harfli-gelin-arabasi",
+    tur: "yan",
+    ad: "Harfli arka süsleme",
+    aciklama: "Arka camda çiçekten baş harfler, kırmızı ve beyaz tül",
     sayfalar: ["gelin-arabasi"],
   },
   {

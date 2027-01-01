@@ -45,6 +45,23 @@
   list-style: none;
 }
 
+/* Menü küçük bilgisayar ekranında logoya değmeden sığsın */
+@media (max-width: 1120px) {
+  .nav {
+    column-gap: calc(var(--logo-boyut) + 28px);
+    padding-inline: 20px;
+  }
+
+  .liste {
+    gap: 14px;
+    font-size: 1.0625rem;
+  }
+
+  .link {
+    gap: 5px;
+  }
+}
+
 .sol {
   justify-content: flex-end;
 }

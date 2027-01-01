@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 export const metadata = sayfaMetasi({
   yol: "/cicek-bakimi",
-  baslik: "Çiçek Bakımı: Buket ve Orkide Nasıl Uzun Yaşar?",
+  baslik: "Çiçek Bakımı: Buket, Orkide, Salon Bitkisi",
   aciklama: "Buket ve vazodaki çiçekler nasıl daha uzun yaşar, orkide nasıl sulanır? Kısa bakım rehberi.",
 });
 
@@ -28,6 +28,16 @@ const bolumler = [
       ["Suda bekletmeyin", "Fazla su süzülsün, dış saksının dibinde su kalmasın. Köklerin çürümesinin en sık nedeni budur."],
       ["Aydınlık yere koyun", "Bol ışık alan ama doğrudan öğle güneşi görmeyen bir pencere kenarı uygundur."],
       ["Çiçekler dökülünce atmayın", "Bitki dinlenmeye geçer. Yaprakları sağlıklıysa bakıma devam edin, yeniden çiçek açabilir."],
+    ],
+  },
+  {
+    id: "salon",
+    baslik: "Salon bitkileri",
+    adimlar: [
+      ["Toprağa bakıp sulayın", "Parmağınızı toprağa 2–3 santim batırın, kuruysa sulayın. Yuka daha seyrek su ister."],
+      ["Aydınlık köşe seçin", "Pencereye yakın ama öğle güneşinin yakmadığı bir yer yuka, benjamin ve şeflera için uygundur."],
+      ["Yerini sık değiştirmeyin", "Özellikle benjamin yer değişikliğinde ve cereyanda yaprak döker."],
+      ["Yaprakların tozunu alın", "Ayda bir nemli bezle silin. Temiz yaprak ışığı daha iyi kullanır."],
     ],
   },
 ];

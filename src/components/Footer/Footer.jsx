@@ -11,6 +11,7 @@ const cicekler = menu
   .filter((oge) => oge !== ozelGunler && oge.slug !== "iletisim")
   .map((oge) => ({ ad: oge.ad, slug: oge.slug ?? oge.altMenu[0].slug }))
   .concat(
+    { ad: "Orkideler", slug: "orkideler" },
     { ad: "Çumra çiçek siparişi", slug: "cumra-cicek-siparisi" },
     { ad: "Çiçek bakımı", slug: "cicek-bakimi" },
   );

@@ -2,7 +2,7 @@
 //
 // giris:       sayfanın açıklama metni
 // belirtin:    siparişte müşteriden istenen bilgiler
-// bakim:       "kesme" | "orkide" | null (bakım sayfasındaki bölüm)
+// bakim:       "kesme" | "orkide" | "salon" | null (bakım sayfasındaki bölüm)
 // benzer:      sayfanın altında önerilen diğer sayfalar
 // cesitler:    fotoğrafı olmayan sayfalarda çeşitler; slug varsa kendi sayfasına gider,
 //              yoksa WhatsApp siparişi açar
@@ -54,6 +54,20 @@ const icerikler = {
       { ad: "Çift dallı orkide", aciklama: "Daha dolgun ve gösterişli bir hediye." },
     ],
     benzer: ["kutulu-cicekler", "gecmis-olsun", "anneler-gunu"],
+  },
+  "saksi-cicekleri": {
+    giris:
+      "Saksı çiçeği kesme çiçek gibi solmaz, yıllarca yaşar. Yeni eve, iş yeri açılışına ve ofise kalıcı bir hediye arıyorsanız doğru yerdesiniz.",
+    belirtin: ["Bitkinin türü ya da boyu", "Duracağı yer ne kadar ışık alıyor", "Hediyeyse kart notu"],
+    bakim: "salon",
+    benzer: ["orkideler", "salon-bitkileri", "acilis-celenkleri"],
+  },
+  "salon-bitkileri": {
+    giris:
+      "Yuka, benjamin ve şeflera boylu ve gösterişli bitkilerdir; boş bir köşeyi tek başına doldurur. Seçerken yerin ne kadar ışık aldığını düşünün.",
+    belirtin: ["Bitkinin türü ve boyu", "Duracağı yer ne kadar ışık alıyor", "Teslimat adresi, kat ve asansör durumu"],
+    bakim: "salon",
+    benzer: ["orkideler", "saksi-cicekleri", "acilis-celenkleri"],
   },
   celenkler: {
     giris:

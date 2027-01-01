@@ -49,6 +49,22 @@ export const kategoriSorulari = {
       ["Sarı orkide var mı?", "Renkler döneme göre değişir. Sarı, beyaz ya da mor istediğinizi yazın, dükkânda olanların fotoğrafını gönderelim."],
     ],
   },
+  "saksi-cicekleri": {
+    baslik: "Çumra’da saksı çiçeği alırken",
+    sorular: [
+      ["Çumra’da saksı çiçeği nereden alınır?", "Dükkânımızın önünde ve içinde saksı çiçekleri, orkideler ve salon bitkileri var. Uğrayıp yerinde seçebilirsiniz."],
+      ["Yeni eve hangi saksı çiçeği götürülür?", "Orkide her eve uyar ve az yer kaplar. Evde geniş bir köşe varsa yuka ya da benjamin güzel durur."],
+      ["İş yeri açılışına saksı çiçeği olur mu?", "Evet. Çelenk bir gün durur, saksı çiçeği iş yerinde kalır. Saksıya kart da ekletebilirsiniz."],
+    ],
+  },
+  "salon-bitkileri": {
+    baslik: "Salon bitkileri hakkında",
+    sorular: [
+      ["En kolay bakılan salon bitkisi hangisi?", "Bu üçü içinde en dayanıklısı yukadır. Aydınlık bir yerde durur ve toprağı kuruduktan sonra sulanır."],
+      ["Benjamin neden yaprak döker?", "Yeri değişince, cereyanda kalınca ya da düzensiz sulanınca yaprak döker. Aydınlık bir yere koyup yerini değiştirmeyin."],
+      ["Evde kedi veya köpek varsa bu bitkiler uygun mu?", "Yuka, benjamin ve şeflera yenirse kedi ve köpeklere dokunabilir. Hayvanın ulaşamayacağı bir yere koyun ya da orkide tercih edin."],
+    ],
+  },
   celenkler: {
     baslik: "Çumra’da çelenk siparişi",
     sorular: [
