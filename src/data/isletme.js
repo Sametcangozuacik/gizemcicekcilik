@@ -18,6 +18,10 @@ export const isletme = {
   ad: "Gizem Çiçekçilik",
   telefon: "0541 409 99 50",
   telefonLink: "tel:+905414099950",
+  instagram: {
+    ad: "gizemcicekcilikcumra",
+    link: "https://www.instagram.com/gizemcicekcilikcumra",
+  },
   adres: ["İzzetbey Mahallesi", "Alparslan Türkeş Caddesi No: 94/E", "42500 Çumra, Konya"],
   saatler: [
     { gun: "Pazartesi – Cuma", saat: "09.00 – 22.00" },

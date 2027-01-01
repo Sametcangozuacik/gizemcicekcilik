@@ -45,3 +45,10 @@ Kart ve WhatsApp sipariş düğmesi kendiliğinden oluşur. Ana sayfadaki dört 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://alanadiniz.com
 ```
+
+## Google'da görünmek (SEO)
+
+- Arama başlıkları ve açıklamaları: `src/data/seo.js`
+- Google Search Console doğrulama kodu: `src/app/layout.jsx` içindeki `verification` satırı (silmeyin, site doğrulaması düşer)
+- Site haritası: `/sitemap.xml` (yeni sayfalar ve fotoğraflar kendiliğinden eklenir)
+- Telefon, adres ve saatler Google İşletme Profili'yle birebir aynı kalmalı: `src/data/isletme.js`

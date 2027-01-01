@@ -18,7 +18,7 @@ export default function KategoriKartlari({ sluglar }) {
                 <Image
                   className={foto ? undefined : styles.cizim}
                   src={foto ? `/fotograflar/${foto}.jpg` : "/buket.svg"}
-                  alt=""
+                  alt={foto ? baslikBul(sayfa) : ""}
                   fill
                   sizes="(max-width: 700px) 50vw, 33vw"
                 />

@@ -5,9 +5,11 @@ import Cesitler from "@/components/Cesitler/Cesitler";
 import KategoriKartlari from "@/components/KategoriKartlari/KategoriKartlari";
 import UrunGruplari from "@/components/UrunGruplari/UrunGruplari";
 import WhatsappDugme from "@/components/WhatsappDugme/WhatsappDugme";
+import YapisalVeri from "@/components/YapisalVeri";
 import { icerikBul } from "@/data/icerik";
 import { isletme } from "@/data/isletme";
 import { baslikBul, sayfaBul, sayfalar } from "@/data/menu";
+import { kategoriMetasi, yolVerisi } from "@/data/seo";
 import { sayfaGruplari } from "@/data/urunler";
 import styles from "./page.module.css";
 
@@ -17,8 +19,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const sayfa = sayfaBul((await params).slug);
-  return sayfa ? { title: baslikBul(sayfa), description: `${sayfa.aciklama} Gizem Çiçekçilik, Çumra, Konya.` } : {};
+  const { slug } = await params;
+  return sayfaBul(slug) ? kategoriMetasi(slug) : {};
 }
 
 // Adres (params) Suspense içinde okunur: bağlantıya basınca sayfa beklemeden açılır.
@@ -39,6 +41,7 @@ async function SayfaIcerigi({ params }) {
 
   return (
     <div className={`${styles.sayfa} ${styles.genis}`}>
+      <YapisalVeri veri={yolVerisi(sayfa.slug)} />
       {gruplar.length > 0 && (
         <>
           <h1>{baslikBul(sayfa)}</h1>
@@ -63,6 +66,10 @@ async function SayfaIcerigi({ params }) {
           <WhatsappDugme mesaj={`Merhaba, çiçek siparişi vermek istiyorum.\nÇiçek: ${baslikBul(sayfa)}`} />
           <p>
             Konuşarak anlatmak isterseniz <a href={isletme.telefonLink}>{isletme.telefon}</a>
+          </p>
+          <p>
+            Dükkânımız Konya Çumra’da, Alparslan Türkeş Caddesi’nde.{" "}
+            <Link href="/iletisim">Adres ve saatler</Link>
           </p>
           {bakim && (
             <p>

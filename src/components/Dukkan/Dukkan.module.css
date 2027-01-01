@@ -1,0 +1,28 @@
+.dukkan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 40px clamp(40px, 7vw, 120px);
+  padding: 0 var(--kenar) clamp(64px, 9vw, 120px);
+}
+
+.dukkan h2 {
+  font-size: clamp(2rem, 3.8vw, 3.375rem);
+  line-height: 1.12;
+}
+
+.dukkan h2 ~ p {
+  max-width: 34em;
+  margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+  .dukkan {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dukkan p > a {
+  font-weight: 700;
+  text-underline-offset: 6px;
+}

@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { sayfaMetasi } from "@/data/seo";
 import sayfaStili from "../[slug]/page.module.css";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Çiçek bakımı",
-  description: "Buket ve vazodaki çiçekler nasıl daha uzun yaşar, orkide nasıl sulanır? Kısa bakım rehberi.",
-};
+export const metadata = sayfaMetasi({
+  yol: "/cicek-bakimi",
+  baslik: "Çiçek Bakımı: Buket ve Orkide Nasıl Uzun Yaşar?",
+  aciklama: "Buket ve vazodaki çiçekler nasıl daha uzun yaşar, orkide nasıl sulanır? Kısa bakım rehberi.",
+});
 
 const bolumler = [
   {

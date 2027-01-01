@@ -215,6 +215,7 @@ const kapaklar = {
 
 const sayfaUrunleri = (slug) => urunler.filter(({ sayfalar }) => sayfalar.includes(slug));
 
+export const sayfaFotograflari = (slug) => sayfaUrunleri(slug).map(({ foto }) => foto);
 export const urunSayisi = (slug) => sayfaUrunleri(slug).length;
 export const kapakFoto = (slug) => kapaklar[slug] ?? sayfaUrunleri(slug)[0]?.foto;
 

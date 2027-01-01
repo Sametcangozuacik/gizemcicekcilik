@@ -21,7 +21,7 @@ export default function Urunler({ urunler }) {
             <span className={styles.foto}>
               <Image
                 src={`/fotograflar/${urun.foto}.jpg`}
-                alt=""
+                alt={urun.ad}
                 fill
                 sizes="(max-width: 700px) 92vw, (max-width: 1480px) 33vw, 460px"
               />

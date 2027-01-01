@@ -19,9 +19,15 @@
   }
 }
 
-.vitrin > a {
-  display: inline-block;
+.devami {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 36px;
   margin-top: 28px;
+}
+
+.devami > a {
   padding-block: 8px;
   font-weight: 700;
   text-underline-offset: 6px;

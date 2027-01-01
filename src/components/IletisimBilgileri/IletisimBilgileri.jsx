@@ -1,3 +1,4 @@
+import InstagramLink from "@/components/InstagramLink/InstagramLink";
 import WhatsappDugme from "@/components/WhatsappDugme/WhatsappDugme";
 import { isletme } from "@/data/isletme";
 import styles from "./IletisimBilgileri.module.css";
@@ -10,6 +11,7 @@ export default function IletisimBilgileri() {
       </a>
       <div className={styles.whatsapp}>
         <WhatsappDugme />
+        <InstagramLink />
       </div>
       <address className={styles.adres}>
         {isletme.adres.map((satir) => (

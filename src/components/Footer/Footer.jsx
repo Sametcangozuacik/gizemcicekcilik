@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import InstagramLink from "@/components/InstagramLink/InstagramLink";
 import WhatsappDugme from "@/components/WhatsappDugme/WhatsappDugme";
 import { isletme } from "@/data/isletme";
 import { menu } from "@/data/menu";
@@ -9,7 +10,10 @@ const ozelGunler = menu.find((oge) => oge.id === "ozel-gun");
 const cicekler = menu
   .filter((oge) => oge !== ozelGunler && oge.slug !== "iletisim")
   .map((oge) => ({ ad: oge.ad, slug: oge.slug ?? oge.altMenu[0].slug }))
-  .concat({ ad: "Çiçek bakımı", slug: "cicek-bakimi" });
+  .concat(
+    { ad: "Çumra çiçek siparişi", slug: "cumra-cicek-siparisi" },
+    { ad: "Çiçek bakımı", slug: "cicek-bakimi" },
+  );
 
 function LinkListesi({ baslik, linkler, className }) {
   return (
@@ -42,6 +46,7 @@ export default function Footer() {
             {isletme.telefon}
           </a>
         </p>
+        <InstagramLink />
       </div>
 
       <div className={styles.sutunlar}>
