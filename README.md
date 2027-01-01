@@ -12,7 +12,7 @@ Tarayıcıda http://localhost:3000 adresini açın.
 - Header ve menü: `src/components/Header/`
 - **Ürünler ve fotoğrafları**: `src/data/urunler.js`
 - Kategori yazıları: `src/data/icerik.js`
-- Sık sorulan sorular: `src/data/sorular.js`
+- Sık sorulan sorular: `src/data/sorular.js`, kategori sayfalarındakiler `src/data/kategoriSorulari.js`
 - WhatsApp sipariş hattı: `HatSeridi` (üst şerit), `YuzenDugme` (sağ alt), `MobilBar` (telefonda alt çubuk), `SiparisHatti` (ana sayfa bölümü)
 - Ana sayfa açılış bölümü: `src/components/MainSection/`
 - Telefon, adres, saatler, Google puanı: `src/data/isletme.js`

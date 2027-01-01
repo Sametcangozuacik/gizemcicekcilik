@@ -29,13 +29,13 @@ export const anahtarKelimeler = [
 
 // Google sonuçlarında görünen başlıklar. Sonuna "| Gizem Çiçekçilik" kendiliğinden eklenir.
 const aramaBasliklari = {
-  buketler: "Çumra Çiçek Buketleri, Konya",
+  buketler: "Çumra Çiçek Buketleri",
   "gul-buketleri": "Çumra Gül Buketi Siparişi",
   "papatya-buketleri": "Çumra Papatya Buketi",
   "karisik-buketler": "Çumra Karışık Çiçek Buketleri",
   "kutulu-cicekler": "Çumra Kutuda Çiçek ve Gül",
   orkideler: "Çumra Orkide Siparişi",
-  celenkler: "Çumra Çelenk Siparişi, Konya",
+  celenkler: "Çumra Çelenk Siparişi",
   "acilis-celenkleri": "Çumra Açılış Çelengi",
   "dugun-celenkleri": "Çumra Düğün ve Nikâh Çelengi",
   "cenaze-celenkleri": "Çumra Cenaze Çelengi",
@@ -86,6 +86,17 @@ export function kategoriMetasi(slug) {
     foto: kapakFoto(slug),
   });
 }
+
+// Dükkân adı arandığında öne çıkması gereken sayfanın ana sayfa olduğunu Google'a anlatır
+export const siteVerisi = siteAdresi && {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: isletme.ad,
+  alternateName: "Gizem Çiçekçilik Çumra",
+  url: `${siteAdresi}/`,
+  inLanguage: "tr",
+  publisher: { "@id": `${siteAdresi}/#isletme` },
+};
 
 // Google sonuçlarında adres yerine "Ana sayfa › Buketler" yolunu gösterebilen veri
 export const yolVerisi = (slug) =>

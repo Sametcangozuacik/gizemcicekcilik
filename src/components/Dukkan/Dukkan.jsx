@@ -8,7 +8,7 @@ export default function Dukkan() {
       <div>
         <h2 id="dukkan-baslik">Konya Çumra’da çiçekçiniz</h2>
         <p>
-          Dükkânımız Çumra’da, İzzetbey Mahallesi Alparslan Türkeş Caddesi’nde. Uğrayıp çiçeğinizi kendiniz
+          Gizem Çiçekçilik, Konya’nın Çumra ilçesinde, İzzetbey Mahallesi Alparslan Türkeş Caddesi’nde. Uğrayıp çiçeğinizi kendiniz
           seçebilir ya da WhatsApp’tan yazıp hazır alabilirsiniz.
         </p>
         <p>

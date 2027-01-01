@@ -76,7 +76,7 @@ export default function Footer() {
         <LinkListesi baslik="Özel günler" linkler={ozelGunler.altMenu} className={styles.ozelGunler} />
       </div>
 
-      <p className={styles.alt}>© {isletme.ad}, Çumra</p>
+      <p className={styles.alt}>© <Link href="/">{isletme.ad}</Link>, Çumra</p>
     </footer>
   );
 }

@@ -11,7 +11,7 @@ export default function MainSection() {
       <Yapraklar />
       <div className={styles.metin}>
         <h1>Çumra’da 2017’den beri çiçek bağlıyoruz.</h1>
-        <p>Buketler, kutulu çiçekler, orkideler ve çelenkler. Özel günleriniz için de buradayız.</p>
+        <p>Gizem Çiçekçilik: buketler, kutulu çiçekler, orkideler, çelenkler ve özel gün çiçekleri.</p>
         <div className={styles.butonlar}>
           <WhatsappDugme />
           <Link className={styles.ikinci} href="/buketler">

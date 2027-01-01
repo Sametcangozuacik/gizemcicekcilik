@@ -1,8 +1,29 @@
-.yuzen {
+.kutu {
   position: fixed;
   z-index: 10;
   right: 24px;
   bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* WhatsApp düğmesinin üstünde */
+.instagram {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--fildisi);
+  background: var(--murdum);
+  color: var(--fildisi);
+  transition: translate 0.35s var(--yumusak);
+}
+
+.yuzen {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -25,14 +46,15 @@
 }
 
 @media (hover: hover) {
-  .yuzen:hover {
+  .yuzen:hover,
+  .instagram:hover {
     translate: 0 -4px;
   }
 }
 
 /* Aşağıdan gelir, sonra birkaç kez dalga yayar ve durur */
 @media (prefers-reduced-motion: no-preference) {
-  .yuzen {
+  .kutu {
     animation: gel 0.8s var(--yumusak) 1.4s backwards;
   }
 
@@ -67,9 +89,17 @@
 
 /* Küçük bilgisayar ekranında içeriği kapatmasın; numara zaten üst şeritte */
 @media (max-width: 1279px) {
-  .yuzen {
+  .kutu {
     right: 16px;
     bottom: 16px;
+  }
+
+  .instagram {
+    width: 50px;
+    height: 50px;
+  }
+
+  .yuzen {
     gap: 10px;
     padding: 9px 20px 9px 14px;
     font-weight: 700;
@@ -85,14 +115,21 @@
   }
 }
 
+/* Telefonda yalnızca Instagram, alt çubuğun hemen üstünde */
 @media (max-width: 960px) {
+  .kutu {
+    right: 12px;
+    bottom: calc(var(--mobil-bar) + env(safe-area-inset-bottom) + 12px);
+  }
+
   .yuzen {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yuzen {
+  .yuzen,
+  .instagram {
     transition: none;
   }
 }

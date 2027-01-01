@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cesitler from "@/components/Cesitler/Cesitler";
 import KategoriKartlari from "@/components/KategoriKartlari/KategoriKartlari";
+import Sorular from "@/components/Sorular/Sorular";
 import UrunGruplari from "@/components/UrunGruplari/UrunGruplari";
 import WhatsappDugme from "@/components/WhatsappDugme/WhatsappDugme";
 import YapisalVeri from "@/components/YapisalVeri";
 import { icerikBul } from "@/data/icerik";
+import { kategoriSorulari } from "@/data/kategoriSorulari";
 import { isletme } from "@/data/isletme";
 import { baslikBul, sayfaBul, sayfalar } from "@/data/menu";
 import { kategoriMetasi, yolVerisi } from "@/data/seo";
@@ -37,6 +39,7 @@ async function SayfaIcerigi({ params }) {
   if (!sayfa) notFound();
 
   const { giris, belirtin, bakim, benzer, cesitler } = icerikBul(sayfa.slug);
+  const sss = kategoriSorulari[sayfa.slug];
   const gruplar = sayfaGruplari(sayfa.slug);
 
   return (
@@ -92,6 +95,10 @@ async function SayfaIcerigi({ params }) {
       </div>
 
       {cesitler && <Cesitler cesitler={cesitler} />}
+
+      {sss && (
+        <Sorular baslik={sss.baslik} sorular={sss.sorular.map(([soru, cevap]) => ({ soru, cevap }))} />
+      )}
 
       {benzer.length > 0 && (
         <nav className={styles.benzer} aria-labelledby="benzer-baslik">

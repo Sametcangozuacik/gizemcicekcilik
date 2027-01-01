@@ -65,8 +65,8 @@ const isletmeVerisi = {
 
 const genel = sayfaMetasi({
   yol: "/",
-  baslik: "Çumra Çiçekçi: Gizem Çiçekçilik, Konya",
-  aciklama: `Konya Çumra’da çiçekçi. Buket, gül, orkide, çelenk, kız isteme çiçeği ve gelin arabası süsleme. WhatsApp sipariş hattı: ${isletme.telefon}.`,
+  baslik: "Gizem Çiçekçilik | Çumra Çiçekçi, Konya",
+  aciklama: `Gizem Çiçekçilik, Konya Çumra’da çiçekçi. Buket, gül, orkide, çelenk, kız isteme çiçeği ve gelin arabası süsleme. WhatsApp sipariş hattı: ${isletme.telefon}.`,
 });
 // Asıl adres sayfaya özeldir; burada verilirse bütün sayfalar ana sayfayı gösterir (bkz. page.jsx)
 delete genel.alternates;
